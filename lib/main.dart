@@ -1,7 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+import 'pet_screen.dart';
+import 'pet_state.dart';
 
 void main() {
-  runApp(const PetsApp());
+  WidgetsFlutterBinding.ensureInitialized();
+  runApp(
+    ChangeNotifierProvider(
+      create: (_) => PetState()..load(),
+      child: const PetsApp(),
+    ),
+  );
 }
 
 class PetsApp extends StatelessWidget {
@@ -35,7 +45,7 @@ class _HomeShellState extends State<HomeShell> {
   int _index = 0;
 
   static const List<Widget> _pages = [
-    _PlaceholderPage(icon: Icons.pets, title: 'Питомец'),
+    PetScreen(),
     _PlaceholderPage(icon: Icons.storefront, title: 'Магазин'),
     _PlaceholderPage(icon: Icons.collections_bookmark, title: 'Коллекция'),
   ];
